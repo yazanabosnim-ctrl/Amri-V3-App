@@ -221,7 +221,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme(darkColorScheme(primary = Neon)) {
                 Surface(Modifier.fillMaxSize(), color = Color(0xFF020308), contentColor = Color.White) {
-                    AmriWebViewShell()
+                Screen()   
                 }
             }
         }
