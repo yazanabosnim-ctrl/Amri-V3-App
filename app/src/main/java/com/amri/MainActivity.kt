@@ -1706,9 +1706,16 @@ class MainActivity : ComponentActivity() {
                             Assistant.stopFamilyAlarm()
                         }
 
-                        @JavascriptInterface
+                       @JavascriptInterface
                         fun command(text: String) = runOnUiThread {
-                            Assistant.command(text, confirmed = false)
+                            val report = ThreeGuards.runPipeline(this@MainActivity, text, false, emptyList())
+                            Assistant.lastGuardReport = report
+                            if (report.approved) {
+                                AmriLearner.recordApprovedCommand(this@MainActivity, text, report)
+                                Assistant.command(text, confirmed = false)
+                            } else {
+                                Assistant.reply = report.summary.ifBlank { "تم إيقاف الأمر بواسطة الحراس الثلاثة." }
+                            }
                         }
 
                         @JavascriptInterface
