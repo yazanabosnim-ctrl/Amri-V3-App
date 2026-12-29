@@ -1,1 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أَمْرِي | Amri</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.22);
+      --text: #f1f5f9;
+      --muted: #64748b;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.09) 0%, rgba(5, 7, 14, 0) 52%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px 22px;
+      overflow: hidden;
+    }
+
+    /* الشريط العلوي */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* المنطقة الوسطى */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .orb-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .orb-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+      transition: transform 0.08s linear, background 0.25s;
+    }
+
+    .orb-ring {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.92), rgba(5, 7, 14, 0.98));
+      border: 1.5px solid var(--accent);
+      box-shadow:
+        0 0 28px var(--accent-soft),
+        inset 0 0 20px rgba(56, 189, 248, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s linear, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .orb-ring.pulse {
+      animation: breathe 1.4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 0 24px var(--accent-soft), inset 0 0 18px rgba(56, 189, 248, 0.12); }
+      50% { box-shadow: 0 0 42px var(--accent-soft), inset 0 0 26px rgba(56, 189, 248, 0.28); }
+    }
+
+    .mic-svg {
+      width: 28px;
+      height: 28px;
+      stroke: #e2e8f0;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .status-text {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+
+    .prompt-text {
+      font-size: 19px;
+      font-weight: 500;
+      color: #f1f5f9;
+      line-height: 1.5;
+      max-width: 300px;
+      min-height: 30px;
+    }
+
+    .heard-text {
+      font-size: 12px;
+      color: #64748b;
+      max-width: 300px;
+      min-height: 16px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    /* شريط الإدخال السفلي */
+    footer {
+      width: 100%;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+    }
+
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 14px;
+      padding: 7px 4px;
+    }
+
+    .cmd-input::placeholder {
+      color: #64748b;
+    }
+
+    .send-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .send-btn:active {
+      background: var(--accent);
+      color: #020617;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">أ</div>
+      <div class="brand-title">أَمْرِي | Amri</div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleOverlay()" aria-label="المجسم العائم" title="المجسم العائم">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </button>
+      <button class="icon-btn" onclick="amriStop()" aria-label="إيقاف" title="إيقاف">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="orb-wrap" onclick="amriListen()" aria-label="اضغط للتحدث">
+      <div class="orb-halo" id="orbHalo"></div>
+      <div class="orb-ring" id="orbRing">
+        <svg class="mic-svg" viewBox="0 0 24 24">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+        </svg>
+      </div>
+    </div>
+
+    <div class="status-text" id="statusText">جاهز للاستماع</div>
+    <div class="prompt-text" id="replyText">اضغط على الدائرة واحكي معي عادي.</div>
+    <div class="heard-text" id="heardText"></div>
+
+    <div class="meta-row">
+      <span>أوفلاين 100%</span>
+      <span>•</span>
+      <span id="modeMeta">هادئ</span>
+    </div>
+  </main>
+
+  <footer>
+    <div class="input-shell">
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="أو اكتب لي هون..." />
+      <button class="send-btn" onclick="sendTypedCommand()" aria-label="إرسال">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    let overlayOn = false;
+
+    const modes = {
+      idle:      { text: "جاهز للاستماع", color: "#38bdf8", soft: "rgba(56, 189, 248, 0.22)", pulse: false },
+      listening: { text: "عم أسمعك...",   color: "#10b981", soft: "rgba(16, 185, 129, 0.28)", pulse: true  },
+      thinking:  { text: "جارٍ التنفيذ...", color: "#f59e0b", soft: "rgba(245, 158, 11, 0.28)", pulse: true  },
+      speaking:  { text: "يرد الآن...",    color: "#8b5cf6", soft: "rgba(139, 92, 246, 0.28)", pulse: true  }
+    };
+
+    function amriListen() {
+      if (window.AmriBridge && window.AmriBridge.listen) window.AmriBridge.listen();
+    }
+
+    function amriStop() {
+      if (window.AmriBridge && window.AmriBridge.stop) window.AmriBridge.stop();
+    }
+
+    function toggleOverlay() {
+      overlayOn = !overlayOn;
+      if (window.AmriBridge && window.AmriBridge.toggleOverlay) {
+        window.AmriBridge.toggleOverlay(overlayOn);
+      }
+    }
+
+    function sendTypedCommand() {
+      const input = document.getElementById("cmdInput");
+      const val = input.value.trim();
+      if (!val) return;
+      document.getElementById("heardText").textContent = "«" + val + "»";
+      if (window.AmriBridge && window.AmriBridge.command) {
+        window.AmriBridge.command(val);
+      }
+      input.value = "";
+    }
+
+    document.getElementById("cmdInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") sendTypedCommand();
+    });
+
+    window.AmriAvatar = {
+      update: function (state) {
+        if (!state) return;
+        const m = modes[state.mode] || modes.idle;
+        document.documentElement.style.setProperty("--accent", m.color);
+        document.documentElement.style.setProperty("--accent-soft", m.soft);
+        document.getElementById("statusText").textContent = m.text;
+
+        const ring = document.getElementById("orbRing");
+        const halo = document.getElementById("orbHalo");
+        ring.classList.toggle("pulse", m.pulse);
+
+        const lvl = Math.max(0, Math.min(1, Number(state.level) || 0));
+        ring.style.transform = "scale(" + (1 + lvl * 0.14) + ")";
+        halo.style.transform = "scale(" + (1 + lvl * 0.28) + ")";
+
+        if (typeof state.heard === "string" && state.heard.trim()) {
+          document.getElementById("heardText").textContent = "«" + state.heard + "»";
+        }
+        if (typeof state.reply === "string" && state.reply.trim()) {
+          document.getElementById("replyText").textContent = state.reply;
+        }
+        if (typeof state.mood === "string" && state.mood.trim()) {
+          document.getElementById("modeMeta").textContent = state.mood;
+        }
+      }
+    };
+  </script>
+</body>
+</html>
