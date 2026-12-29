@@ -5,11 +5,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build web UI offline
+        run: |
+          npm install
+          npx vite build --base=./
+          rm -rf app/src/main/assets/web
+          mkdir -p app/src/main/assets/web
+          cp -r dist/* app/src/main/assets/web/
+
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.9' }
+        with:
+          gradle-version: '8.9'
+
       - run: gradle assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: Amri-debug-apk
