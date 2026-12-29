@@ -1656,7 +1656,7 @@ class MainActivity : ComponentActivity() {
     private fun Footer() {
         Text(COPYRIGHT, Modifier.fillMaxWidth().padding(vertical = 8.dp), color = Color.Gray.copy(alpha = 0.7f), fontSize = 11.sp, textAlign = TextAlign.Center)
     }
-}
+
 @SuppressLint("SetJavaScriptEnabled")
     @Composable
     private fun AmriWebViewShell() {
@@ -1722,3 +1722,4 @@ class MainActivity : ComponentActivity() {
             }
         )
     }
+}
