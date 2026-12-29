@@ -1,0 +1,6 @@
+{
+  "name": "Amri | أَمْرِي",
+  "description": "مساعد صوتي عربي بشري وعفوي يعمل بالكامل داخل المتصفح بخصوصية تامة.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

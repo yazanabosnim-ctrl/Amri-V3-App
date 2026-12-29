@@ -1,0 +1,584 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', 'Readex Pro', system-ui, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-body);
+    background-color: #070a12;
+    color: #edf2f7;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Calm voice orb breathing and state transitions (compositor-only) */
+@keyframes orb-idle-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-listen-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-think-drift {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.045);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes orb-speak-sway {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.94;
+  }
+  25% {
+    transform: scale(1.06, 0.97) rotate(3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.98, 1.07) rotate(-2deg);
+    opacity: 0.96;
+  }
+  75% {
+    transform: scale(1.05, 1.01) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes halo-ripple {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-angry-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(1.5deg);
+  }
+}
+
+@keyframes orb-happy-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-16px) scale(1.06, 0.96);
+  }
+  48% {
+    transform: translateY(0) scale(0.98, 1.03);
+  }
+  68% {
+    transform: translateY(-8px) scale(1.03);
+  }
+  85% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orb-shy-tilt {
+  0%,
+  100% {
+    transform: translateX(-4px) translateY(3px) rotate(-7deg) scale(0.95);
+  }
+  50% {
+    transform: translateX(-1px) translateY(1px) rotate(-3.5deg) scale(0.985);
+  }
+}
+
+@keyframes orb-playful-tilt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3.5deg) scale(1.01);
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg) scale(1.045);
+  }
+}
+
+@keyframes orb-caring-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1.0);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg) scale(1.035);
+  }
+}
+
+@keyframes orb-sad-droop {
+  0%,
+  100% {
+    transform: translateX(-3px) translateY(7px) scale(0.94);
+  }
+  50% {
+    transform: translateX(-5px) translateY(10px) scale(0.925);
+  }
+}
+
+@keyframes orb-mini-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orb-core-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes robot-arm-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes robot-arm-swing-l {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes robot-arm-swing-r {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes robot-leg-swing-l {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes robot-leg-swing-r {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes robot-float-walk {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orb-stretch-float {
+  0%,
+  100% {
+    transform: scale(1.04, 0.96) translateY(0px);
+  }
+  50% {
+    transform: scale(0.96, 1.05) translateY(-8px);
+  }
+}
+
+@keyframes crystal-rim-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes crystal-alert-pulse {
+  0%,
+  100% {
+    transform: scale(0.98);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.11);
+    opacity: 1;
+  }
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-orb-idle {
+  animation: orb-stretch-float 3.6s ease-in-out infinite;
+}
+
+.animate-orb-listening {
+  animation: orb-listen-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-orb-thinking {
+  animation: orb-think-drift 3.2s linear infinite;
+}
+
+.animate-orb-speaking {
+  animation: orb-speak-sway 1.6s ease-in-out infinite;
+}
+
+.animate-orb-happy {
+  animation: orb-happy-bounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-orb-shy {
+  animation: orb-shy-tilt 2.2s ease-in-out infinite;
+}
+
+.animate-orb-playful {
+  animation: orb-playful-tilt 1.4s ease-in-out infinite;
+}
+
+.animate-orb-caring {
+  animation: orb-caring-sway 2.8s ease-in-out infinite;
+}
+
+.animate-orb-sad {
+  animation: orb-sad-droop 3.2s ease-in-out infinite;
+}
+
+.animate-orb-angry {
+  animation: orb-angry-shake 0.32s ease-in-out infinite;
+}
+
+.animate-mini-breathe {
+  animation: orb-mini-breathe 2.8s ease-in-out infinite;
+}
+
+.animate-core-spin-slow {
+  animation: orb-core-spin-slow 12s linear infinite;
+}
+
+.animate-crystal-rim {
+  animation: crystal-rim-spin 9s linear infinite;
+}
+
+.animate-crystal-alert {
+  animation: crystal-alert-pulse 0.85s ease-in-out infinite;
+}
+
+.animate-robot-walk {
+  animation: robot-float-walk 1.1s ease-in-out infinite;
+}
+
+.animate-arm-l-walk {
+  transform-origin: 54px 104px;
+  animation: robot-arm-swing-l 1.1s ease-in-out infinite;
+}
+
+.animate-arm-r-walk {
+  transform-origin: 126px 104px;
+  animation: robot-arm-swing-r 1.1s ease-in-out infinite;
+}
+
+.animate-arm-wave {
+  transform-origin: 126px 104px;
+  animation: robot-arm-wave 0.7s ease-in-out infinite;
+}
+
+.animate-leg-l-walk {
+  transform-origin: 76px 146px;
+  animation: robot-leg-swing-l 1.1s ease-in-out infinite;
+}
+
+.animate-leg-r-walk {
+  transform-origin: 104px 146px;
+  animation: robot-leg-swing-r 1.1s ease-in-out infinite;
+}
+
+@keyframes robot-run-bounce {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(9deg);
+  }
+}
+
+@keyframes robot-arm-run-l {
+  0%,
+  100% {
+    transform: rotate(32deg);
+  }
+  50% {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes robot-arm-run-r {
+  0%,
+  100% {
+    transform: rotate(-34deg);
+  }
+  50% {
+    transform: rotate(36deg);
+  }
+}
+
+@keyframes robot-leg-run-l {
+  0%,
+  100% {
+    transform: rotate(-32deg);
+  }
+  50% {
+    transform: rotate(34deg);
+  }
+}
+
+@keyframes robot-leg-run-r {
+  0%,
+  100% {
+    transform: rotate(32deg);
+  }
+  50% {
+    transform: rotate(-34deg);
+  }
+}
+
+@keyframes stage-patrol-walk {
+  0%,
+  100% {
+    transform: translateX(-34px);
+  }
+  50% {
+    transform: translateX(34px);
+  }
+}
+
+@keyframes stage-patrol-run {
+  0%,
+  100% {
+    transform: translateX(-54px) scaleX(1.06) scaleY(0.94);
+  }
+  25% {
+    transform: translateX(0px) scaleX(1.1) scaleY(0.9);
+  }
+  50% {
+    transform: translateX(54px) scaleX(1.06) scaleY(0.94);
+  }
+  75% {
+    transform: translateX(0px) scaleX(1.1) scaleY(0.9);
+  }
+}
+
+@keyframes wave-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+
+.animate-robot-run {
+  animation: robot-run-bounce 0.44s ease-in-out infinite;
+}
+
+.animate-arm-l-run {
+  transform-origin: 54px 104px;
+  animation: robot-arm-run-l 0.44s ease-in-out infinite;
+}
+
+.animate-arm-r-run {
+  transform-origin: 126px 104px;
+  animation: robot-arm-run-r 0.44s ease-in-out infinite;
+}
+
+.animate-leg-l-run {
+  transform-origin: 76px 146px;
+  animation: robot-leg-run-l 0.44s ease-in-out infinite;
+}
+
+.animate-leg-r-run {
+  transform-origin: 104px 146px;
+  animation: robot-leg-run-r 0.44s ease-in-out infinite;
+}
+
+.animate-stage-walk {
+  animation: stage-patrol-walk var(--amri-patrol-dur, 2.2s) ease-in-out infinite;
+}
+
+.animate-stage-run {
+  animation: stage-patrol-run var(--amri-patrol-dur, 1.1s) ease-in-out infinite;
+}
+
+.animate-wave-bar {
+  transform-origin: center;
+  animation: wave-bar-pulse 0.8s ease-in-out infinite;
+}
+
+.animate-halo-ripple {
+  animation: halo-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-halo-ripple-delayed {
+  animation: halo-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+.animate-soft-fade-in {
+  animation: soft-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-idle,
+  .animate-orb-listening,
+  .animate-orb-thinking,
+  .animate-orb-speaking,
+  .animate-orb-happy,
+  .animate-orb-shy,
+  .animate-orb-playful,
+  .animate-orb-caring,
+  .animate-orb-sad,
+  .animate-orb-angry,
+  .animate-mini-breathe,
+  .animate-core-spin-slow,
+  .animate-crystal-rim,
+  .animate-crystal-alert,
+  .animate-robot-walk,
+  .animate-robot-run,
+  .animate-arm-l-walk,
+  .animate-arm-r-walk,
+  .animate-arm-l-run,
+  .animate-arm-r-run,
+  .animate-arm-wave,
+  .animate-leg-l-walk,
+  .animate-leg-r-walk,
+  .animate-leg-l-run,
+  .animate-leg-r-run,
+  .animate-stage-walk,
+  .animate-stage-run,
+  .animate-wave-bar,
+  .animate-halo-ripple,
+  .animate-halo-ripple-delayed,
+  .animate-soft-fade-in {
+    animation: none !important;
+  }
+}
+
+/* Subtle dark range slider */
+input[type='range'].amri-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.25);
+  outline: none;
+}
+
+input[type='range'].amri-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  cursor: pointer;
+  border: 2px solid #0f172a;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].amri-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].amri-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  cursor: pointer;
+  border: 2px solid #0f172a;
+}
