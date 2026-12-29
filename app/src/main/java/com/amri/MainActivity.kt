@@ -20,7 +20,13 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.widget.Toast
+import android.widget.Toast 
+import android.annotation.SuppressLint
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -215,7 +221,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme(darkColorScheme(primary = Neon)) {
                 Surface(Modifier.fillMaxSize(), color = Color(0xFF020308), contentColor = Color.White) {
-                    Screen()
+                    AmriWebViewShell()
                 }
             }
         }
@@ -1651,3 +1657,68 @@ class MainActivity : ComponentActivity() {
         Text(COPYRIGHT, Modifier.fillMaxWidth().padding(vertical = 8.dp), color = Color.Gray.copy(alpha = 0.7f), fontSize = 11.sp, textAlign = TextAlign.Center)
     }
 }
+@SuppressLint("SetJavaScriptEnabled")
+    @Composable
+    private fun AmriWebViewShell() {
+        val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) Assistant.listen() }
+        var webViewRef by remember { mutableStateOf<WebView?>(null) }
+
+        // إرسال الحالة والصوت والمشاعر لحظياً من Kotlin إلى واجهة الموقع
+        LaunchedEffect(Assistant.mode, Assistant.level, Assistant.heard, Assistant.reply) {
+            val wv = webViewRef ?: return@LaunchedEffect
+            val modeName = when (Assistant.mode) {
+                Mode.READY -> "idle"
+                Mode.LISTENING -> "listening"
+                Mode.WORKING -> "thinking"
+                Mode.SPEAKING -> "speaking"
+            }
+            val moodName = (OverlayService.instance?.currentMood ?: AvatarMood.NORMAL).name.lowercase()
+            val safeHeard = JSONObject.quote(Assistant.heard)
+            val safeReply = JSONObject.quote(Assistant.reply)
+            val lvl = Assistant.level.coerceIn(0f, 1f)
+            wv.evaluateJavascript(
+                "window.AmriAvatar && window.AmriAvatar.update && window.AmriAvatar.update({mode:'$modeName',mood:'$moodName',level:$lvl,heard:$safeHeard,reply:$safeReply});",
+                null
+            )
+        }
+
+        AndroidView(
+            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+            factory = { ctx ->
+                WebView(ctx).apply {
+                    setBackgroundColor(android.graphics.Color.parseColor("#020308"))
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.allowFileAccess = true
+                    settings.mediaPlaybackRequiresUserGesture = false
+                    webChromeClient = WebChromeClient()
+                    webViewClient = WebViewClient()
+                    addJavascriptInterface(object {
+                        @JavascriptInterface
+                        fun listen() = runOnUiThread {
+                            if (granted(Manifest.permission.RECORD_AUDIO)) Assistant.listen()
+                            else mic.launch(Manifest.permission.RECORD_AUDIO)
+                        }
+
+                        @JavascriptInterface
+                        fun stop() = runOnUiThread {
+                            Assistant.stopListening()
+                            Assistant.stopFamilyAlarm()
+                        }
+
+                        @JavascriptInterface
+                        fun command(text: String) = runOnUiThread {
+                            Assistant.command(text, confirmed = false)
+                        }
+
+                        @JavascriptInterface
+                        fun toggleOverlay(enable: Boolean) = runOnUiThread {
+                            toggleAvatar(enable)
+                        }
+                    }, "AmriBridge")
+                    loadUrl("file:///android_asset/web/index.html")
+                    webViewRef = this
+                }
+            }
+        )
+    }
