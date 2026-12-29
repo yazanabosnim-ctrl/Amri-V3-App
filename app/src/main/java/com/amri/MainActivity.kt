@@ -394,7 +394,8 @@ class MainActivity : ComponentActivity() {
             val g2 = report.guard2
             val g3 = report.guard3
             when {
-                report.approved -> {
+               report.approved -> {
+                    AmriLearner.recordApprovedCommand(this@MainActivity, rawCmd, report)
                     pendingConfirmCommand = null
                     pendingConfirmAction = null
                     if (customExec != null) customExec() else Assistant.command(rawCmd, confirmed = confirmed)
