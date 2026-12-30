@@ -1653,36 +1653,7 @@ class MainActivity : ComponentActivity() {
         )
     }
 
-    @Composable
-    private fun Footer() {
-        Text(COPYRIGHT, Modifier.fillMaxWidth().padding(vertical = 8.dp), color = Color.Gray.copy(alpha = 0.7f), fontSize = 11.sp, textAlign = TextAlign.Center)
-    }
-
-@SuppressLint("SetJavaScriptEnabled")
-    @Composable
-    private fun AmriWebViewShell() {
-        val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) Assistant.listen() }
-        var webViewRef by remember { mutableStateOf<WebView?>(null) }
-
-        // إرسال الحالة والصوت والمشاعر لحظياً من Kotlin إلى واجهة الموقع
-        LaunchedEffect(Assistant.mode, Assistant.level, Assistant.heard, Assistant.reply) {
-            val wv = webViewRef ?: return@LaunchedEffect
-            val modeName = when (Assistant.mode) {
-                Mode.READY -> "idle"
-                Mode.LISTENING -> "listening"
-                Mode.WORKING -> "thinking"
-                Mode.SPEAKING -> "speaking"
-            }
-            val moodName = (OverlayService.instance?.currentMood ?: AvatarMood.NORMAL).name.lowercase()
-            val safeHeard = JSONObject.quote(Assistant.heard)
-            val safeReply = JSONObject.quote(Assistant.reply)
-            val lvl = Assistant.level.coerceIn(0f, 1f)
-            wv.evaluateJavascript(
-                "window.AmriAvatar && window.AmriAvatar.update && window.AmriAvatar.update({mode:'$modeName',mood:'$moodName',level:$lvl,heard:$safeHeard,reply:$safeReply});",
-                null
-            )
-        }
-
+    
         @Composable
     private fun Footer() {
         Text(COPYRIGHT, Modifier.fillMaxWidth().padding(vertical = 8.dp), color = Color.Gray.copy(alpha = 0.7f), fontSize = 11.sp, textAlign = TextAlign.Center)
