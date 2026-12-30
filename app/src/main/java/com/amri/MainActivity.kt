@@ -1683,15 +1683,69 @@ class MainActivity : ComponentActivity() {
             )
         }
 
+        @Composable
+    private fun Footer() {
+        Text(COPYRIGHT, Modifier.fillMaxWidth().padding(vertical = 8.dp), color = Color.Gray.copy(alpha = 0.7f), fontSize = 11.sp, textAlign = TextAlign.Center)
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    @Composable
+    private fun AmriWebViewShell() {
+        val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) Assistant.listen() }
+        var webViewRef by remember { mutableStateOf<WebView?>(null) }
+
+        // إرسال الحالة والصوت والمشاعر لحظياً من Kotlin إلى واجهة الموقع
+        LaunchedEffect(Assistant.mode, Assistant.level, Assistant.heard, Assistant.reply) {
+            val wv = webViewRef ?: return@LaunchedEffect
+            val modeName = when (Assistant.mode) {
+                Mode.READY -> "idle"
+                Mode.LISTENING -> "listening"
+                Mode.WORKING -> "thinking"
+                Mode.SPEAKING -> "speaking"
+            }
+            val moodName = (OverlayService.instance?.currentMood ?: AvatarMood.NORMAL).name.lowercase()
+            val safeHeard = JSONObject.quote(Assistant.heard)
+            val safeReply = JSONObject.quote(Assistant.reply)
+            val lvl = Assistant.level.coerceIn(0f, 1f)
+            wv.evaluateJavascript(
+                "window.AmriAvatar && window.AmriAvatar.update && window.AmriAvatar.update({mode:'$modeName',mood:'$moodName',level:$lvl,heard:$safeHeard,reply:$safeReply});",
+                null
+            )
+        }
+
         AndroidView(
             modifier = Modifier.fillMaxSize().safeDrawingPadding(),
             factory = { ctx ->
+                // قراءة HTML كنص مباشر من الأصول لتفادي حظر file:// على أجهزة Redmi 9A / MIUI
+                val htmlContent = try {
+                    ctx.assets.open("web/index.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
+                } catch (e: Exception) {
+                    """
+                    <!DOCTYPE html><html lang="ar" dir="rtl"><body style="background:#05070e;color:#f8fafc;font-family:sans-serif;padding:28px;text-align:center;">
+                    <h3 style="color:#38bdf8;">تعذّر العثور على ملف الواجهة</h3>
+                    <p style="color:#cbd5e1;font-size:13px;margin-top:10px;">تأكد أن الملف محفوظ في المسار:<br><b>app/src/main/assets/web/index.html</b></p>
+                    <p style="color:#ef4444;font-size:12px;margin-top:10px;">${e.message ?: "FileNotFoundException"}</p>
+                    </body></html>
+                    """.trimIndent()
+                }
+
                 WebView(ctx).apply {
-                    setBackgroundColor(android.graphics.Color.parseColor("#020308"))
+                    // إجبار الأبعاد الكاملة لمنع ظهور الارتفاع 0px داخل Jetpack Compose
+                    layoutParams = android.view.ViewGroup.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                    // تفعيل الرسم البرمجي لتفادي الشاشة السوداء في WebView على Redmi 9A
+                    setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
+                    setBackgroundColor(android.graphics.Color.parseColor("#05070e"))
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.allowFileAccess = true
+                    settings.allowContentAccess = true
                     settings.mediaPlaybackRequiresUserGesture = false
+                    settings.useWideViewPort = true
+                    settings.loadWithOverviewMode = true
+                    settings.cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
                     webChromeClient = WebChromeClient()
                     webViewClient = WebViewClient()
                     addJavascriptInterface(object {
@@ -1707,7 +1761,7 @@ class MainActivity : ComponentActivity() {
                             Assistant.stopFamilyAlarm()
                         }
 
-                       @JavascriptInterface
+                        @JavascriptInterface
                         fun command(text: String) = runOnUiThread {
                             val report = ThreeGuards.runPipeline(this@MainActivity, text, false, emptyList())
                             Assistant.lastGuardReport = report
@@ -1724,9 +1778,15 @@ class MainActivity : ComponentActivity() {
                             toggleAvatar(enable)
                         }
                     }, "AmriBridge")
-                    loadUrl("file:///android_asset/web/index.html")
+                    loadDataWithBaseURL("file:///android_asset/web/", htmlContent, "text/html", "UTF-8", null)
                     webViewRef = this
                 }
+            },
+            update = { wv ->
+                wv.layoutParams = android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                )
             }
         )
     }
